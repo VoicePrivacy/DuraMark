@@ -1,11 +1,10 @@
-# DuraMark demo
+# DuraMark: A Duration-Embedded Watermarking Framework for Synthesized Speech
 
-Live page: https://voiceprivacy.github.io/DuraMark/
-The page temporarily uses the content from the original [DuraMark demo](https://muzw.github.io/duramark_demo/): its title, authors, abstract, two model diagrams, and six AISHELL-3 examples comparing Unwatermarked, AudioSeal, Timbre, WavMark, and DuraMark (30 audio files total).
+[Listen to the audio examples](https://voiceprivacy.github.io/DuraMark/#listening) · [View the full demo](https://voiceprivacy.github.io/DuraMark/)
 
-Content and media are copied from `muzw/duramark_demo` at commit `4dde5269fae894f031641222595ae9d17aeccf4d`. Images and WAV files are unchanged. The page retains local styling and responsive audio controls. The original repository and website are unchanged.
+The demo presents the model architecture, watermark detection and message extraction results under 18 attack conditions, and six sets of Mandarin speech samples from AISHELL-3. Each row pairs an unwatermarked reference with samples from AudioSeal, Timbre, NeuMark, TraceableSpeech, DuraMark-Basic, and DuraMark-Enh.
 
-The previously prepared Enh assets and metadata remain in the repository for later use, but are not displayed by the current page. In particular, the displayed DuraMark column uses the original demo's recordings, not the Enh recordings in `audio/enh/`.
+The page uses the diagrams and styles in `assets/journal/` and the 42 WAV files in `audio/aishell-3/`.
 
 ## Local preview
 

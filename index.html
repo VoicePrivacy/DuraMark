@@ -3,106 +3,175 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Demo page for DuraMark: Duration-Embedded Watermarking in LLM-based TTS, accepted to INTERSPEECH 2026.">
-    <meta name="keywords" content="speech watermarking, duration-embedded watermarking, LLM-based TTS, duration-controllable TTS, INTERSPEECH 2026">
-    <title>DuraMark: Duration-Embedded Watermarking in LLM-based TTS</title>
-    <link rel="stylesheet" href="assets/site.css?v=3">
-    <script src="assets/site.js?v=3" defer></script>
+    <meta name="theme-color" content="#f6f8ff">
+    <meta name="description" content="Audio examples for DuraMark: A Duration-Embedded Watermarking Framework for Synthesized Speech.">
+    <title>DuraMark: A Duration-Embedded Watermarking Framework for Synthesized Speech</title>
+    <link rel="icon" href="assets/journal/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/journal/site.css">
+    <script src="assets/journal/site.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#results">Skip to audio examples</a>
+    <a class="skip-link" href="#samples">Skip to audio examples</a>
+    <header class="hero">
+      <div class="art" aria-hidden="true"></div>
+    <div class="intro">
+      <h1><span>DuraMark:</span> A Duration-Embedded<br class="headline-break"> Watermarking Framework for Synthesized Speech</h1>
+      <p class="authors">Zhenwei&nbsp;Mou<sup>1</sup>, Xitong&nbsp;Zhai<sup>1</sup>, <a href="mailto:lipchen@ustc.edu.cn" title="Corresponding author · lipchen@ustc.edu.cn">Liping&nbsp;Chen<sup>1,*</sup></a>, Kong&nbsp;Aik&nbsp;Lee<sup>2</sup>, Zhenhua&nbsp;Ling<sup>1</sup>, Xin&nbsp;Fang<sup>1</sup>, Haizhou&nbsp;Li<sup>3</sup></p>
+      <p class="institutions"><span><sup>1</sup>University of Science and Technology of China</span><span><sup>2</sup>The Hong Kong Polytechnic University</span><span><sup>3</sup>The Chinese University of Hong Kong</span></p>
+      <p class="contact">* Corresponding author &nbsp; lipchen@ustc.edu.cn</p>
+    </div>
+      <ul class="keywords" aria-label="Keywords">
+        <li class="badge badge-blue">robust speech watermarking</li>
+        <li class="badge badge-gray">duration-controllable LLM-based TTS</li>
+        <li class="badge badge-green">duration-embedded watermark</li>
+        <li class="badge badge-cyan">neural vocoders</li>
+        <li class="badge badge-cyan">neural codecs</li>
+      </ul>
+    </header>
     <main class="paper-container">
-      <header class="paper-header">
-        <h1>DuraMark: Duration-Embedded Watermarking in LLM-based TTS</h1>
-        <div class="authors"><p class="author-names">Zhenwei Mou<sup>1</sup>, Weili Jiang<sup>2</sup>, Liping Chen<sup>1</sup>, Zhen-Hua Ling<sup>1</sup>, Kong Aik Lee<sup>3</sup>, Kai Gao<sup>2</sup>, Boyu Zhao<sup>2</sup></p>
-					<p class="legacy-affiliation">
-						<sup>1</sup> University of Science and Technology of China, China
-					</p>
-					<p class="legacy-affiliation">
-						<sup>2</sup> Institute of Forensic Science, Ministry of Public Security, China
-					</p>
-					<p class="legacy-affiliation">
-						<sup>3</sup> The Hong Kong Polytechnic University, China
-					</p>
-					<p class="legacy-affiliation">
-						zwmu@mail.ustc.edu.cn, {lipchen, zhling}@ustc.edu.cn, {jiangweili, gaokai}@cifs.gov.cn, zhaoboyu_uestc@163.com, kong-aik.lee@polyu.edu.hk
-					</p>
-					<p class="legacy-affiliation">
-						Accepted to INTERSPEECH 2026
-					</p></div>
-        <ul class="keywords" aria-label="Keywords">
-          <li class="badge badge-blue">speech watermarking</li>
-          <li class="badge badge-gray">duration-embedded watermarking</li>
-          <li class="badge badge-green">robustness</li>
-          <li class="badge badge-cyan">duration-controllable TTS</li>
-        </ul>
-      </header>
       <section aria-labelledby="abstract-title">
         <h2 id="abstract-title" class="section-title">Abstract</h2>
-        <p class="abstract">Large language model (LLM)-based text-to-speech (TTS) models have achieved remarkable voice cloning capabilities, raising concerns about potential deepfake misuse. Speech watermarking mitigates this by embedding traceable information into generated speech. Mainstream watermark methods operate at the signal level (waveform or spectrogram), rendering the watermark vulnerable to generative attack (e.g., neural codec and vocoder). To address this, we propose DuraMark, a robust information-level watermarking framework. It utilizes syllable duration editing to achieve watermark embedding. Specifically, DuraMark integrates a duration-controllable TTS model to edit syllable durations during synthesis, coupled with a duration extractor to extract these durations for detection. Experiments demonstrate DuraMark's superior robustness against generative attacks, significantly outperforming signal-level baselines.</p>
+        <p class="abstract">Driven by large language models (LLMs), text-to-speech (TTS) technology has advanced remarkably. This increases the necessity of tracing the synthesizer source and annotating synthesized speech, thereby prompting the development of watermarking techniques for synthesized speech. Currently, the mainstream speech watermarking methods operate at the signal level by directly embedding the watermark into the speech signals. When confronted with attacks from neural vocoders and codecs, the watermark signal suffers from smoothing, leading to the decrease in robustness. To address this, leveraging the preservation of prosodic features by neural vocoders and codecs, this paper proposes DuraMark, a framework that embeds watermark messages into the sequence of syllable durations in synthesized speech. In this framework, an LLM-based TTS model with explicit duration prediction and control is developed. The watermark is then embedded into the predicted syllable durations, which are used to synthesize the speech. Specifically, a basic algorithm, DuraMark-Basic, is developed for speech synthesis with watermarks embedded in duration. Building on this, the TTS model is enhanced to improve the precision of speech generation under duration control specific to DuraMark, yielding the DuraMark-Enh variant. Experiments on the AISHELL-3 Mandarin speech dataset demonstrated that compared with the signal-level methods, the proposed DuraMark achieved superior robustness against attacks from neural vocoders and codecs in tasks of both watermark detection and extraction, while preserving speech naturalness. Moreover, DuraMark-Enh was justified to achieve higher detection efficacy than DuraMark-Basic due to its enhanced capability for duration control.</p>
       </section>
-      <section aria-labelledby="architecture-title">
+      <section id="architecture" aria-labelledby="architecture-title">
         <h2 id="architecture-title" class="section-title">Model Architecture</h2>
-        <figure class="architecture-figure">
+        <figure class="architecture-figure" id="fig-1">
           <div class="architecture-panels">
             <div class="architecture-panel tts-panel">
-              <a class="figure-link" href="data/tts.png" aria-label="Open the duration-controllable TTS architecture at full size"><img src="data/tts.png" alt="Duration-controllable TTS" width="2104" height="864" loading="lazy"></a>
+              <a class="figure-link" href="assets/journal/tts.png" aria-label="Open Duration-controllable TTS at full size"><img src="assets/journal/tts.png" alt="Duration-controllable TTS" width="1800" height="748" loading="lazy"></a>
               <p class="panel-caption">(a) Duration-controllable TTS</p>
             </div>
             <div class="architecture-panel extractor-panel">
-              <a class="figure-link" href="data/extractor.png" aria-label="Open the duration extractor architecture at full size"><img src="data/extractor.png" alt="Duration detector" width="1140" height="896" loading="lazy"></a>
+              <a class="figure-link" href="assets/journal/extractor.png" aria-label="Open Duration extractor at full size"><img src="assets/journal/extractor.png" alt="Duration extractor" width="1800" height="1499" loading="lazy"></a>
               <p class="panel-caption">(b) Duration extractor</p>
             </div>
           </div>
-          <figcaption>Fig. 1 Architectures of the duration-controllable TTS and duration extractor used in DuraMark.</figcaption>
+          <figcaption>Fig. 1. Duration-controllable TTS and duration extraction. (a) The LLM generates duration and speech tokens for the flow matching module. During training of the flow matching module, a frozen extractor supplies alignments for the duration guidance loss <math><msub><mi mathvariant="normal">ℒ</mi><mtext>guide</mtext></msub></math>. (b) The duration extractor estimates syllable durations from the input text and Mel-spectrogram.</figcaption>
+        </figure>
+        <figure class="architecture-figure" id="fig-2">
+          <div class="architecture-panels">
+            <div class="architecture-panel rwpt-panel">
+              <a class="figure-link" href="assets/journal/rwf_training.png" aria-label="Open RWPT at full size"><img src="assets/journal/rwf_training.png" alt="Reward-weighted post-training of the LLM for enhanced duration control" width="1665" height="1800" loading="lazy"></a>
+              <p class="panel-caption">(a) RWPT</p>
+            </div>
+            <div class="architecture-panel cfg-panel">
+              <a class="figure-link" href="assets/journal/cfg_inference.png" aria-label="Open Inference with duration-aware CFG at full size"><img src="assets/journal/cfg_inference.png" alt="Flow matching inference with duration-aware classifier-free guidance" width="1665" height="1800" loading="lazy"></a>
+              <p class="panel-caption">(b) Inference with duration-aware CFG</p>
+            </div>
+          </div>
+          <figcaption>Fig. 2. Illustration of enhanced duration control algorithms. (a) Reward-weighted post-training (RWPT) of the LLM. The detection algorithm compares the extracted durations in each branch with the same perturbed duration sequence <math><msubsup><mi mathvariant="normal">𝒅</mi><mi>n</mi><mo>∗</mo></msubsup></math>. The RWPT objective combines <math><msub><mi mathvariant="normal">ℒ</mi><mtext>align</mtext></msub></math> and <math><msub><mi mathvariant="normal">ℒ</mi><mtext>diff</mtext></msub></math>. Blue snowflakes mark frozen modules, and the red flame marks the trainable LLM. The dashed blue path shows the parameter update. (b) Duration-aware classifier-free guidance (CFG) applied during flow matching inference. The flow estimator provides unconditional, duration-dropped, and fully conditioned fields for ODE integration.</figcaption>
         </figure>
       </section>
       <section id="results" aria-labelledby="results-title">
         <h2 id="results-title" class="section-title">Results</h2>
-        <p>Evaluation was performed on the Chinese AISHELL-3 test set. We compared DuraMark against three state-of-the-art signal-level baselines: AudioSeal, Timbre and WavMark.</p>
-        <div class="audio-results">
+        <p class="result-copy">The robustness of the proposed DuraMark framework was evaluated on AISHELL-3 utterances of 33–64 syllables. Ground-truth text transcripts were used for DuraMark detection. Table I reports detection and message extraction results for unperturbed speech and each attack condition. For watermark detection, the true positive rate (TPR) was reported at a false positive rate (FPR) of 1%. Across all 18 attack conditions, DuraMark-Enh achieved the highest mean TPR and bit accuracy (ACC), at 1.000 and 0.995, respectively.</p>
+        <div class="robustness" id="robustness">
+        <p id="robust-title"><strong>Table I.</strong> Watermark detection and message extraction under individual attacks on Mandarin AISHELL-3 speech.</p>
+        <div class="metrics-scroll" role="region" aria-labelledby="robust-title" tabindex="0">
+        <table class="metrics" aria-labelledby="robust-title" aria-describedby="robust-notes">
+        <colgroup><col class="attack-col"><col class="setting-col"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+        <thead><tr><th scope="col" rowspan="2">Attack</th><th scope="col" rowspan="2">Parameter</th><th class="pair" scope="colgroup" colspan="2">AudioSeal</th><th class="pair" scope="colgroup" colspan="2">Timbre</th><th class="pair" scope="colgroup" colspan="2">NeuMark</th><th class="pair" scope="colgroup" colspan="2">TraceableSpeech</th><th class="pair" scope="colgroup" colspan="2">DuraMark-Basic</th><th class="pair" scope="colgroup" colspan="2">DuraMark-Enh</th></tr>
+        <tr><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th><th class="pair" scope="col">TPR ↑</th><th scope="col">ACC ↑</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">No attack</th><td class="setting">–</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.994</td><td><u>0.998</u></td><td><u>0.999</u></td><td>0.979</td><td>0.998</td><td>0.995</td><td><strong>1.000</strong></td><td>0.997</td></tr>
+        </tbody><tbody><tr class="attack-group"><th scope="rowgroup" colspan="14">Neural Codecs</th></tr>
+        <tr><th scope="row" rowspan="2">EnCodec</th><td class="setting">6.0 kbps</td><td>0.776</td><td>0.650</td><td class="low">0.228</td><td>0.648</td><td class="low">0.468</td><td>0.952</td><td class="low">0.003</td><td class="low">0.494</td><td><u>0.991</u></td><td><u>0.991</u></td><td><strong>1.000</strong></td><td><strong>0.995</strong></td></tr>
+        <tr><td class="setting">12.0 kbps</td><td><strong>1.000</strong></td><td>0.924</td><td>0.608</td><td>0.736</td><td>0.713</td><td>0.977</td><td class="low">0.024</td><td class="low">0.496</td><td><u>0.994</u></td><td><u>0.993</u></td><td><strong>1.000</strong></td><td><strong>0.996</strong></td></tr>
+        <tr><th scope="row" rowspan="2">DAC</th><td class="setting">3.0 kbps</td><td class="low">0.074</td><td class="low">0.356</td><td class="low">0.438</td><td>0.695</td><td>0.503</td><td>0.779</td><td class="low">0.027</td><td>0.527</td><td><u>0.994</u></td><td><strong>0.994</strong></td><td><strong>1.000</strong></td><td><u>0.993</u></td></tr>
+        <tr><td class="setting">4.5 kbps</td><td>0.600</td><td class="low">0.276</td><td>0.825</td><td>0.788</td><td>0.777</td><td><u>0.966</u></td><td class="low">0.073</td><td>0.546</td><td><u>0.996</u></td><td><strong>0.995</strong></td><td><strong>1.000</strong></td><td><strong>0.995</strong></td></tr>
+        <tr><th scope="row">SpeechTokenizer</th><td class="setting">4.0 kbps</td><td class="low">0.017</td><td class="low">0.496</td><td class="low">0.098</td><td>0.597</td><td>0.545</td><td>0.972</td><td class="low">0.032</td><td>0.510</td><td><u>0.984</u></td><td><u>0.989</u></td><td><strong>1.000</strong></td><td><strong>0.995</strong></td></tr>
+        <tr><th scope="row">FACodec</th><td class="setting">4.8 kbps</td><td class="low">0.041</td><td>0.502</td><td class="low">0.037</td><td>0.553</td><td class="low">0.431</td><td><u>0.854</u></td><td class="low">0.016</td><td class="low">0.499</td><td><u>0.994</u></td><td><strong>0.994</strong></td><td><strong>1.000</strong></td><td><strong>0.994</strong></td></tr>
+        </tbody><tbody><tr class="attack-group"><th scope="rowgroup" colspan="14">Neural Vocoders</th></tr>
+        <tr><th scope="row">BigVGAN</th><td class="setting">–</td><td>0.974</td><td>0.739</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.980</td><td>0.996</td><td>0.983</td><td>0.885</td><td><u>0.997</u></td><td>0.996</td><td><strong>1.000</strong></td><td><u>0.997</u></td></tr>
+        <tr><th scope="row">Vocos</th><td class="setting">–</td><td class="low">0.094</td><td>0.504</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.916</td><td>0.980</td><td>0.535</td><td>0.685</td><td><u>0.997</u></td><td>0.995</td><td><strong>1.000</strong></td><td><u>0.996</u></td></tr>
+        <tr><th scope="row">HiFi-GAN</th><td class="setting">–</td><td class="low">0.018</td><td class="low">0.499</td><td><strong>1.000</strong></td><td>0.986</td><td>0.962</td><td>0.989</td><td class="low">0.167</td><td>0.562</td><td><u>0.994</u></td><td><u>0.993</u></td><td><strong>1.000</strong></td><td><strong>0.996</strong></td></tr>
+        </tbody><tbody><tr class="attack-group"><th scope="rowgroup" colspan="14">Source Separation and Speech Enhancement</th></tr>
+        <tr><th scope="row">FRCRN</th><td class="setting">–</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><u>0.998</u></td><td>0.976</td><td>0.996</td><td>0.726</td><td>0.802</td><td><u>0.999</u></td><td>0.996</td><td><strong>1.000</strong></td><td>0.997</td></tr>
+        <tr><th scope="row">HTDemucs</th><td class="setting">–</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.986</td><td><u>0.998</u></td><td><u>0.999</u></td><td>0.986</td><td>0.998</td><td>0.996</td><td><strong>1.000</strong></td><td>0.997</td></tr>
+        </tbody><tbody><tr class="attack-group"><th scope="rowgroup" colspan="14">Lossy Compression and Quantization</th></tr>
+        <tr><th scope="row">MP3</th><td class="setting">32 kbps</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.959</td><td>0.994</td><td><u>0.998</u></td><td>0.990</td><td><u>0.998</u></td><td>0.994</td><td><strong>1.000</strong></td><td><u>0.997</u></td></tr>
+        <tr><th scope="row">Opus</th><td class="setting">16 kbps</td><td>0.988</td><td>0.954</td><td><strong>1.000</strong></td><td><u>0.993</u></td><td>0.545</td><td>0.950</td><td class="low">0.110</td><td>0.555</td><td><u>0.994</u></td><td><u>0.993</u></td><td><strong>1.000</strong></td><td><strong>0.995</strong></td></tr>
+        <tr><th scope="row">Quantization</th><td class="setting">64 levels</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.990</td><td class="low">0.181</td><td>0.820</td><td>0.728</td><td>0.780</td><td><u>0.995</u></td><td>0.992</td><td><strong>1.000</strong></td><td><u>0.996</u></td></tr>
+        </tbody><tbody><tr class="attack-group"><th scope="rowgroup" colspan="14">Signal Processing</th></tr>
+        <tr><th scope="row">Gaussian Noise</th><td class="setting">20 dB</td><td><strong>1.000</strong></td><td><strong>0.998</strong></td><td><u>0.999</u></td><td>0.963</td><td class="low">0.120</td><td>0.769</td><td>0.742</td><td>0.806</td><td>0.994</td><td>0.992</td><td><strong>1.000</strong></td><td><u>0.995</u></td></tr>
+        <tr><th scope="row">Background Noise</th><td class="setting">20 dB</td><td><strong>1.000</strong></td><td>0.979</td><td><strong>1.000</strong></td><td><strong>0.997</strong></td><td class="low">0.100</td><td>0.672</td><td class="low">0.330</td><td>0.630</td><td><u>0.987</u></td><td>0.984</td><td><strong>1.000</strong></td><td><u>0.991</u></td></tr>
+        <tr><th scope="row">Low-pass</th><td class="setting">4.8 kHz</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>0.934</td><td>0.978</td><td><u>0.999</u></td><td>0.986</td><td>0.973</td><td>0.985</td><td><strong>1.000</strong></td><td><u>0.987</u></td></tr>
+        <tr><th scope="row">Smoothing</th><td class="setting">18 samples</td><td><strong>1.000</strong></td><td>0.748</td><td><u>0.999</u></td><td>0.910</td><td class="low">0.145</td><td>0.581</td><td>0.540</td><td>0.689</td><td>0.995</td><td><u>0.994</u></td><td><strong>1.000</strong></td><td><strong>0.996</strong></td></tr>
+        </tbody><tfoot>
+        <tr><th scope="row">Average</th><td class="setting">–</td><td>0.699</td><td>0.757</td><td>0.791</td><td>0.881</td><td>0.625</td><td>0.901</td><td class="low">0.446</td><td>0.690</td><td><u>0.993</u></td><td><u>0.993</u></td><td><strong>1.000</strong></td><td><strong>0.995</strong></td></tr>
+        </tfoot></table></div>
+        <p id="robust-notes">For each attack setting, <strong>bold</strong> marks the highest value for each metric and <u>underlining</u> marks the second-highest distinct value. <span class="low">Dark yellow</span> indicates values below 0.50. The average excludes the no-attack reference.</p>
+        </div>
+        <h3 id="listening">Audio Examples</h3>
+        <p class="result-copy">DuraMark-Basic and DuraMark-Enh were compared with four signal-level speech watermarking baselines, namely AudioSeal, Timbre, NeuMark, and TraceableSpeech.</p>
+        <div class="audio-results" id="samples">
           <h3>AISHELL-3</h3>
           <div class="table-scroll">
             <table class="audio-table">
-              <caption class="visually-hidden">AISHELL-3 speech examples: Unwatermarked, AudioSeal, Timbre, WavMark, and DuraMark</caption>
-              <thead><tr><th scope="col">Text</th><th scope="col">Unwatermarked</th><th scope="col">AudioSeal</th><th scope="col">Timbre</th><th scope="col">WavMark</th><th scope="col">DuraMark</th></tr></thead>
-              <tbody><tr><td><p class="transcript" lang="zh-Hans">但是他们会想方设法的，从我们口里面逼出证据。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 1"><source src="data/speech/unwatermarked/0013.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 1"><source src="data/speech/audioseal/0013_1111111011111101.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 1"><source src="data/speech/timbre/0013_111111101111110101011010010001_24.355.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 1"><source src="data/speech/wavmark/0013_1110111110010110_37.794.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 1"><source src="data/speech/duramark/0013_01000101.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr>
-<tr><td><p class="transcript" lang="zh-Hans">那个激情酒吧，是个服食倒卖摇头丸的一个窝点。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 2"><source src="data/speech/unwatermarked/0229.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 2"><source src="data/speech/audioseal/0229_1010010001101000.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 2"><source src="data/speech/timbre/0229_101001000110100000111001100011_24.856.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 2"><source src="data/speech/wavmark/0229_0101011000111101_38.341.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 2"><source src="data/speech/duramark/0229_00001000.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr>
-<tr><td><p class="transcript" lang="zh-Hans">原来大三元的下面就是霹雳堂啊，怪不得我穿红裤衩儿都会输钱。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 3"><source src="data/speech/unwatermarked/0251.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 3"><source src="data/speech/audioseal/0251_1110100101010011.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 3"><source src="data/speech/timbre/0251_111010010101001110111110101000_25.133.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 3"><source src="data/speech/wavmark/0251_0010110010101111_37.629.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 3"><source src="data/speech/duramark/0251_11000101.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr>
-<tr><td><p class="transcript" lang="zh-Hans">此时手机响起，医生才知道妻女被绑架，唯有亚当死才能救家人。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 4"><source src="data/speech/unwatermarked/0283.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 4"><source src="data/speech/audioseal/0283_1100110011110011.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 4"><source src="data/speech/timbre/0283_110011001111001111010010100000_25.651.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 4"><source src="data/speech/wavmark/0283_1001101011100111_38.051.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 4"><source src="data/speech/duramark/0283_01110000.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr>
-<tr><td><p class="transcript" lang="zh-Hans">昨天看到的洛爷挖的那座遍布鱼鳞的坟坑儿，就是八古转坟坑儿。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 5"><source src="data/speech/unwatermarked/0418.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 5"><source src="data/speech/audioseal/0418_0001100100001100.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 5"><source src="data/speech/timbre/0418_000110010000110010100100000001_25.764.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 5"><source src="data/speech/wavmark/0418_1100111100111110_37.250.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 5"><source src="data/speech/duramark/0418_00001000.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr>
-<tr><td><p class="transcript" lang="zh-Hans">不能让他们再这样乱下去了，我想了想，抬手让大家先安静下来。</p></td>
-<td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 6"><source src="data/speech/unwatermarked/0530.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 6"><source src="data/speech/audioseal/0530_0110110010100011.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 6"><source src="data/speech/timbre/0530_011011001010001110000000111110_25.195.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="WavMark"><audio controls preload="metadata" aria-label="Play WavMark example 6"><source src="data/speech/wavmark/0530_1111010010011101_37.684.wav" type="audio/wav">Your browser does not support audio playback.</audio></td>
-<td class="audio-cell" data-label="DuraMark"><audio controls preload="metadata" aria-label="Play DuraMark example 6"><source src="data/speech/duramark/0530_10001110.wav" type="audio/wav">Your browser does not support audio playback.</audio></td></tr></tbody>
+              <caption class="visually-hidden">AISHELL-3 speech examples with and without watermarking, comparing AudioSeal, Timbre, NeuMark, TraceableSpeech, DuraMark-Basic and DuraMark-Enh</caption>
+              <thead><tr><th scope="col">Text</th><th scope="col">Unwatermarked</th><th scope="col">AudioSeal</th><th scope="col">Timbre</th><th scope="col">NeuMark</th><th scope="col">TraceableSpeech</th><th scope="col">DuraMark-Basic</th><th scope="col">DuraMark-Enh</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">大家都在劝他别冲动，冲动是魔鬼。这个时候市长从他办公室门口过，他不说话了。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 1" src="audio/aishell-3/0585-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 1" src="audio/aishell-3/0585-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 1" src="audio/aishell-3/0585-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 1" src="audio/aishell-3/0585-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 1" src="audio/aishell-3/0585-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 1" src="audio/aishell-3/0585-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 1" src="audio/aishell-3/0585-enh.wav"></audio></td>
+                </tr>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">就这么赤裸裸地暴露在足以致命的核辐射当中，还在纷纷感叹着眼前的一切真美。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 2" src="audio/aishell-3/0035-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 2" src="audio/aishell-3/0035-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 2" src="audio/aishell-3/0035-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 2" src="audio/aishell-3/0035-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 2" src="audio/aishell-3/0035-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 2" src="audio/aishell-3/0035-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 2" src="audio/aishell-3/0035-enh.wav"></audio></td>
+                </tr>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">他在接受到一个任务或者一个产品的时候，他们会先把它规定成领导班子，就是一把手二把手。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 3" src="audio/aishell-3/0270-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 3" src="audio/aishell-3/0270-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 3" src="audio/aishell-3/0270-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 3" src="audio/aishell-3/0270-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 3" src="audio/aishell-3/0270-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 3" src="audio/aishell-3/0270-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 3" src="audio/aishell-3/0270-enh.wav"></audio></td>
+                </tr>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">然后我找不着东西，我就拿了一双他的袜子，赶紧把他手给裹起来，然后我们俩也不吵了，打车先去医院。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 4" src="audio/aishell-3/0226-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 4" src="audio/aishell-3/0226-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 4" src="audio/aishell-3/0226-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 4" src="audio/aishell-3/0226-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 4" src="audio/aishell-3/0226-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 4" src="audio/aishell-3/0226-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 4" src="audio/aishell-3/0226-enh.wav"></audio></td>
+                </tr>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">直接将灵女撞飞，而灵女一声大吼，将地板震塌，恶灵随即掉了下去，两人终于返回了房间。灵女很快苏醒了过来。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 5" src="audio/aishell-3/0246-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 5" src="audio/aishell-3/0246-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 5" src="audio/aishell-3/0246-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 5" src="audio/aishell-3/0246-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 5" src="audio/aishell-3/0246-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 5" src="audio/aishell-3/0246-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 5" src="audio/aishell-3/0246-enh.wav"></audio></td>
+                </tr>
+                <tr>
+                  <td><p class="transcript" lang="zh-Hans">其实都属于中等的那种，反正总体来说，这两款气垫都让我非常非常的失望。出于理智的角度上来说，我没有一款能够拿出来推荐给你们。</p></td>
+                  <td class="audio-cell" data-label="Unwatermarked"><audio controls preload="metadata" aria-label="Play Unwatermarked example 6" src="audio/aishell-3/0772-unwatermarked.wav"></audio></td>
+                  <td class="audio-cell" data-label="AudioSeal"><audio controls preload="metadata" aria-label="Play AudioSeal example 6" src="audio/aishell-3/0772-audioseal.wav"></audio></td>
+                  <td class="audio-cell" data-label="Timbre"><audio controls preload="metadata" aria-label="Play Timbre example 6" src="audio/aishell-3/0772-timbre.wav"></audio></td>
+                  <td class="audio-cell" data-label="NeuMark"><audio controls preload="metadata" aria-label="Play NeuMark example 6" src="audio/aishell-3/0772-neumark.wav"></audio></td>
+                  <td class="audio-cell" data-label="TraceableSpeech"><audio controls preload="metadata" aria-label="Play TraceableSpeech example 6" src="audio/aishell-3/0772-traceablespeech.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Basic"><audio controls preload="metadata" aria-label="Play DuraMark-Basic example 6" src="audio/aishell-3/0772-basic.wav"></audio></td>
+                  <td class="audio-cell" data-label="DuraMark-Enh"><audio controls preload="metadata" aria-label="Play DuraMark-Enh example 6" src="audio/aishell-3/0772-enh.wav"></audio></td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
